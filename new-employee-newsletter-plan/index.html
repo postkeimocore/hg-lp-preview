@@ -562,6 +562,19 @@ body{font-size:19px}.sub{font-size:19px}
 .mmp-e{font-size:64px}
 .mmp-note{font-size:14px;margin-top:12px}
 .inc h3{font-size:22px}
+/* 追従CTA：FVの帯を1段に縮めたもの。帯ごと押せる。高さは元の追従ボタン（約75px）より低い60pxに収めて、読める範囲を狭めない */
+.fix{padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--m);border-top:0}
+.mmf{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:600px;margin:0 auto;color:#fff;text-decoration:none}
+.mmf-t{display:flex;flex-direction:column;flex:none}
+.mmf-ttl{font-size:16px;line-height:24px;font-weight:900;letter-spacing:.04em}
+.mmf-lim{font-size:12px;line-height:16px;font-weight:700}
+.fix .mmf .btn{flex:1;width:auto;max-width:240px;justify-content:center;gap:8px;padding:10px 12px;font-size:16px;line-height:24px;background:#fff;color:var(--m)}
+.mmf .btn:before{background:var(--y)}
+.mmf .btn i{background:var(--m)}
+.mmf .btn i:after{border-color:#fff}
+.mmf:hover .btn:before,.mmf:focus-visible .btn:before{transform:none}
+.mmf:hover .btn i,.mmf:focus-visible .btn i{transform:translateX(4px)}
+.mmf:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 }
 </style>
 </head><body><div class="hgc-root hgc-header-root">
@@ -842,7 +855,7 @@ html { scroll-padding-top: 60px !important; }
 
 <footer><div class="w"><div><img src="data:image/png;base64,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" alt="H&amp;G"><p>株式会社ホスピタリティ＆グローイング・ジャパン<br>〒160-0023 東京都新宿区西新宿1-24-1 エステック情報ビル18F</p></div>
 <p>階層別・アセスメント・メンタルヘルスなど対面・オンライン研修、<br>人事評価制度構築、社内教育制度設計、中期経営計画の策定支援など</p></div></footer>
-<div class="fix" id="fix"><a class="btn ap" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer">お申し込みはこちら<i></i></a></div>
+<div class="fix" id="fix"><a class="mmf" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmf-t"><span class="mmf-ttl">メルマガ読者限定プラン</span><span class="mmf-lim">期間限定【2027年1月7日まで】</span></span><span class="btn">お申し込み<i></i></span></a></div>
 <script>
 
 
