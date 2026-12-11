@@ -549,7 +549,8 @@ body{font-size:19px}.sub{font-size:19px}
 }
 @media(max-width:900px){
 .mmb{padding:16px}
-.mmb-ttl{font-size:20px}
+/* 見出しが語の途中で折れないよう、SPでは画面幅に合わせて下げる（360pxで18px） */
+.mmb-ttl{font-size:min(20px,5vw)}
 .mmb-lim{font-size:18px}
 .price{grid-template-columns:1fr}
 .mmp{padding:32px 20px}
