@@ -601,12 +601,20 @@ body{font-size:19px}.sub{font-size:19px}
 @media(max-width:900px){
 .mmb-p{padding:16px 16px 20px}
 .mmb-row{align-items:stretch}
-.mmb-pr{flex-direction:column;align-items:flex-start;gap:0}
-.mmb-was{font-size:14px;line-height:20px}
-.mmb-was small{font-size:12px}
-.mmb-now{font-size:36px}
+/* SP：左に通常価格のまとまり、右に45,000円のまとまりの2カラム。どちらもラベルを数字の上に置き、左右の数字のベースラインをそろえる */
+.mmb-pr{flex-direction:row;align-items:last baseline;gap:20px}
+.mmb-was{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;line-height:16px}
+.mmb-was s{font-size:20px;line-height:28px}
+.mmb-was small{font-size:14px}
+.mmb-now{flex-wrap:wrap;align-items:baseline;font-size:36px}
+/* 「1名あたり」は数字の上、「税別」は円の右 */
+.mmb-tax{display:contents}
+.mmb-tax span:first-child{order:-1;flex-basis:100%;line-height:16px}
+.mmb-tax span:last-child{margin-left:6px}
 .mmb-p .mmb-row .btn{margin-top:12px;justify-content:center}
 }
+/* 375px未満（360pxなど）は45,000円を32pxにして、「税別」まで1行に収める */
+@media(max-width:374px){.mmb-now{font-size:32px}}
 </style>
 </head><body><div class="hgc-root hgc-header-root">
 <style>
@@ -807,7 +815,7 @@ html { scroll-padding-top: 60px !important; }
 <h1><span class="ln"><span style="animation-delay:.5s">新入社員研修</span></span><span class="ln yr"><span style="animation-delay:.7s">2027</span></span></h1>
 <p class="copy fade" style="animation-delay:1.2s">「研修は受けた。でも現場ではできない」<br><em>をそのままにしない。</em></p>
 <p class="lead fade" style="animation-delay:1.4s">新入社員が現場で育つ過程を、1年間支援するプログラムです。</p>
-<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-lim">期間限定【2027年1月7日まで】</span><span class="mmb-row"><span class="mmb-pr"><span class="mmb-was">通常価格<s>110,000<small>円</small></s></span><span class="mmb-now">45,000<small>円</small><span class="mmb-tax"><span>1名あたり</span><span>税別</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
+<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-lim">期間限定【2027年1月7日まで】</span><span class="mmb-row"><span class="mmb-pr"><span class="mmb-was"><span class="mmb-lb">通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-now">45,000<small>円</small><span class="mmb-tax"><span>1名あたり</span><span>税別</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
 </div>
 <div class="badge fade" style="animation-delay:2s"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Inter" font-weight="800" font-size="13" letter-spacing="5" fill="#c4177c"><textPath href="#c">ONE YEAR PROGRAM ・ APR 2027 — FEB 2028 ・ </textPath></text></svg><div>4月で終わらない<b>1年間伴走</b></div></div>
 <div class="scroll en">SCROLL</div>
