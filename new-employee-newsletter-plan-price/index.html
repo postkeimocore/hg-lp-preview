@@ -577,44 +577,68 @@ body{font-size:19px}.sub{font-size:19px}
 .mmf:hover .btn i,.mmf:focus-visible .btn i{transform:translateX(4px)}
 .mmf:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 }
-/* FVの帯（金額入り）：上の段に案内と期限、下の段に金額と申込ボタン。文字は左ぞろえ */
-.mmb-p{align-items:stretch;text-align:left;padding:min(20px,2.4vh) 24px min(24px,2.6vh)}
-.mmb-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:min(12px,1.4vh)}
-.mmb-pr{display:flex;flex-direction:column}
-.mmb-was{display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:16px;line-height:24px;font-weight:700}
-.mmb-was s{font-family:Inter;font-weight:700;text-decoration-thickness:2px}
-.mmb-was small{font-family:"Noto Sans JP";font-size:14px}
-/* 金額は帯の中だけの主役。画面の高さ・幅で 32〜40px */
-.mmb-now{display:flex;align-items:baseline;font-family:Inter;font-weight:800;font-size:clamp(32px,min(4.4vh,2.8vw),40px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
-.mmb-now small{font-family:"Noto Sans JP";font-size:16px;font-weight:900;letter-spacing:0;margin-left:2px}
-/* 「1名あたり／税別」は2行の注記にして、数字の下端にそろえる */
-.mmb-tax{align-self:flex-end;display:flex;flex-direction:column;margin:0 0 .4em 10px;font-family:"Noto Sans JP";font-size:12px;line-height:16px;font-weight:700;letter-spacing:0}
-.mmb-p .mmb-row .btn{margin-top:0;flex:none;padding-left:28px;padding-right:28px}
-/* 帯が狭い幅（1200px未満）では、金額の下に申込ボタンを置く。高さが増える分、通常価格と金額を1行に並べ、ボタンの上下を少し詰める */
-@media(max-width:1199px){
-.mmb-row{flex-direction:column;align-items:flex-start;gap:0}
-.mmb-pr{flex-direction:row;align-items:baseline;gap:12px}
-.mmb-now{font-size:clamp(28px,min(4.4vh,3vw),36px)}
-.mmb-p .mmb-row .btn{margin-top:min(12px,1.4vh);line-height:24px}
+:root{--wl:rgba(255,255,255,.4)}
+/* FVの帯（金額入り）。部品：案内（✉＋プラン名）／期限（📅）／金額（通常価格 → 特別価格）／申込ボタン。区切りは細い白線 */
+.mmb-p{display:grid;text-align:left;padding:min(16px,2vh) 24px min(20px,2.4vh)}
+.mmb-hd{grid-area:hd;display:flex;align-items:center;gap:8px;font-size:20px;line-height:28px;font-weight:900;letter-spacing:.04em;color:var(--y)}
+.mmb-hd svg{width:24px;height:24px;flex:none}
+.mmb-dl{grid-area:dl;display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
+.mmb-dl svg{width:16px;height:16px;flex:none}
+/* 金額：通常価格のまとまり › 特別価格のまとまり。左右の数字のベースラインをそろえる */
+.mmb-pr{grid-area:pr;display:flex;align-items:last baseline}
+.mmb-was{display:flex;flex-direction:column;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.mmb-was s{font-family:Inter;font-size:16px;line-height:24px;font-weight:700;text-decoration-thickness:2px}
+.mmb-was small{font-family:"Noto Sans JP";font-size:12px}
+.mmb-arw{align-self:flex-end;flex:none;width:8px;height:8px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg);margin:0 14px 16px 10px}
+/* 特別価格：黄色の塗りのラベルの下に価格。価格と円は黄色、（税別）は白 */
+.mmb-sp{display:flex;flex-direction:column;align-items:flex-start}
+.mmb-tag{display:inline-flex;align-items:baseline;background:var(--y);color:var(--md);font-size:14px;line-height:20px;font-weight:900;letter-spacing:.04em;padding:0 8px;border-radius:999px;white-space:nowrap}
+.mmb-tag small{font-size:12px;font-weight:700;letter-spacing:0}
+.mmb-now{display:flex;align-items:baseline;margin-top:4px;font-family:Inter;font-size:clamp(32px,4.4vh,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:var(--y);white-space:nowrap}
+.mmb-now small{font-family:"Noto Sans JP";font-size:20px;font-weight:900;letter-spacing:0;margin-left:2px}
+.mmb-tax{font-family:"Noto Sans JP";font-size:12px;font-weight:700;letter-spacing:0;color:#fff}
+.mmb-p .btn{grid-area:btn}
+/* PC（1280px以上）：上の段に案内と期限、線、下の段に金額と申込ボタン。
+   金額とボタンを横に並べるには幅が足りないので、PCだけ金額を縦に積む（通常価格の行 → 特別価格のラベル → 価格） */
+@media(min-width:1280px){
+.mmb-p{grid-template-columns:1fr auto;grid-template-areas:"hd dl" "pr btn";align-items:end}
+.mmb-hd,.mmb-dl{align-self:stretch;padding-bottom:min(12px,1.4vh);border-bottom:1px solid var(--wl)}
+.mmb-dl{justify-content:flex-end;padding-left:16px}
+.mmb-pr{flex-direction:column;align-items:flex-start;margin-top:min(12px,1.4vh)}
+.mmb-was{flex-direction:row;align-items:baseline;gap:8px;line-height:24px;margin-bottom:4px}
+.mmb-arw{display:none}
+.mmb-p .btn{margin-top:0;padding-left:24px;padding-right:24px}
 }
-@media(min-width:901px) and (max-width:1000px){.mmb-was{font-size:14px}.mmb-was small{font-size:12px}}
+/* 狭いPC・タブレット横（901〜1279px）：案内／期限／金額／申込ボタンを左ぞろえで積む。上の段に案内と期限、下の段に金額とボタンを並べる幅がないため。
+   FVの見出しがヘッダーに近づかないよう、帯の高さは今の版（+10px以内）に抑え、線は引かない */
+@media(min-width:901px) and (max-width:1279px){
+.mmb-p{grid-template-areas:"hd" "dl" "pr" "btn";justify-items:start}
+.mmb-hd{line-height:24px}
+.mmb-dl{margin-top:2px}
+.mmb-pr{margin-top:min(8px,1.2vh)}
+.mmb-p .btn{margin-top:min(12px,1.4vh);line-height:24px}
+}
 @media(max-width:900px){
-.mmb-p{padding:16px 16px 20px}
-.mmb-row{align-items:stretch}
-/* SP：左に通常価格のまとまり、右に45,000円のまとまりの2カラム。どちらもラベルを数字の上に置き、左右の数字のベースラインをそろえる */
-.mmb-pr{flex-direction:row;align-items:last baseline;gap:20px}
-.mmb-was{flex-direction:column;align-items:flex-start;gap:0;font-size:12px;line-height:16px}
-.mmb-was s{font-size:20px;line-height:28px}
-.mmb-was small{font-size:14px}
-.mmb-now{flex-wrap:wrap;align-items:baseline;font-size:36px}
-/* 「1名あたり」は数字の上、「税別」は円の右 */
-.mmb-tax{display:contents}
-.mmb-tax span:first-child{order:-1;flex-basis:100%;line-height:16px}
-.mmb-tax span:last-child{margin-left:6px}
-.mmb-p .mmb-row .btn{margin-top:12px;justify-content:center}
+/* SP：修正案の並び。案内／線／金額／線／期限／申込ボタンを中央に積む */
+.mmb-p{grid-template-areas:"hd" "pr" "dl" "btn";justify-items:center;padding:16px 16px 20px}
+.mmb-hd,.mmb-dl{justify-content:center;width:100%}
+.mmb-hd{padding-bottom:12px}
+.mmb-dl{padding-top:12px;border-top:1px solid var(--wl);font-size:16px;line-height:24px}
+.mmb-pr{justify-content:center;width:100%;margin-top:12px;padding-bottom:12px}
+.mmb-now{font-size:36px}
+.mmb-p .btn{justify-self:stretch;justify-content:center;margin-top:12px}
+/* 追従CTA（金額入り）：アイコンなし。「特別価格 45,000円/名」と「2027年1月7日まで」はボタンの横の1行に収まらないので、プラン名／特別価格／期限の3行（高さ72px）。
+   黄色の小さい文字を読める濃さにするため、地を濃いマゼンタに（黄色 6.88:1、白 8.95:1） */
+.fix{background:var(--md)}
+.mmf-p .mmf-ttl{font-size:14px;line-height:20px}
+.mmf-pr{font-size:12px;line-height:20px;font-weight:700;color:var(--y);white-space:nowrap}
+.mmf-pr b{font-family:Inter;font-size:16px;line-height:1;font-weight:800;margin:0 2px 0 4px}
+.mmf-p .mmf-lim{line-height:16px}
 }
-/* 375px未満（360pxなど）は45,000円を32pxにして、「税別」まで1行に収める */
+/* 375px未満（360pxなど）は45,000円を32pxにして、（税別）まで1行に収める */
 @media(max-width:374px){.mmb-now{font-size:32px}}
+/* 360px未満（320pxなど）は帯の左右の余白を詰め、（税別）を価格の下に回す */
+@media(max-width:359px){.mmb-p{padding-left:12px;padding-right:12px}.mmb-now{flex-wrap:wrap;font-size:28px}.mmb-p .btn{padding-left:16px;padding-right:16px}}
 </style>
 </head><body><div class="hgc-root hgc-header-root">
 <style>
@@ -815,7 +839,7 @@ html { scroll-padding-top: 60px !important; }
 <h1><span class="ln"><span style="animation-delay:.5s">新入社員研修</span></span><span class="ln yr"><span style="animation-delay:.7s">2027</span></span></h1>
 <p class="copy fade" style="animation-delay:1.2s">「研修は受けた。でも現場ではできない」<br><em>をそのままにしない。</em></p>
 <p class="lead fade" style="animation-delay:1.4s">新入社員が現場で育つ過程を、1年間支援するプログラムです。</p>
-<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-lim">期間限定【2027年1月7日まで】</span><span class="mmb-row"><span class="mmb-pr"><span class="mmb-was"><span class="mmb-lb">通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-now">45,000<small>円</small><span class="mmb-tax"><span>1名あたり</span><span>税別</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
+<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-hd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>メルマガ読者限定プラン</span><span class="mmb-pr"><span class="mmb-was"><span>通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-arw"></span><span class="mmb-sp"><span class="mmb-tag">特別価格<small>（1名あたり）</small></span><span class="mmb-now">45,000<small>円</small><span class="mmb-tax">（税別）</span></span></span></span><span class="mmb-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>申込期限：2027年1月7日まで</span><span class="btn">お申し込みはこちら<i></i></span></a></div>
 </div>
 <div class="badge fade" style="animation-delay:2s"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Inter" font-weight="800" font-size="13" letter-spacing="5" fill="#c4177c"><textPath href="#c">ONE YEAR PROGRAM ・ APR 2027 — FEB 2028 ・ </textPath></text></svg><div>4月で終わらない<b>1年間伴走</b></div></div>
 <div class="scroll en">SCROLL</div>
@@ -894,7 +918,7 @@ html { scroll-padding-top: 60px !important; }
 
 <footer><div class="w"><div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAAA8CAMAAADFYgHTAAAABGdBTUEAALGPC/xhBQAAAAFzUkdCAK7OHOkAAAK1UExURQAAAACZPwCaPwCaQACbPwCfPwD/AACaQQCZQACXPwCaQQCaQACqVQCqVQCaQQCaPwCZQAB/PwCaQACRSACZQQCaQgB/fwCZQACZPwCZQQCaQACZQACZQACaQACaQACUPwCaQQCaQACaQACaQACaQQCaQQCZQACZQQCaQACZQQCaQACaQQCZQACZQQCaPwCaQQCaQACaQQCZPwCZQACZQACZQQCZRACbQQCaQQCaQQCZPwCaQQCaQQCZRACaQQCZQQCbPgCaQgCaQACZQACZQACZQACZMwCaQQCbQACZQQCePQCZQQCaQACcQQCZQwCNOACZQACaQQCaQQCaQACcRACZQACXQgCbRgCaQACbQQCZQQCbQgCcOgCZQACZPwCaQQCZQQCbQQCbPwCZTACXQgCaQACZQQCaQACZQACaPwCaPQCaQQCaQACbQQCaQQCZQACcPwCZQACaQQCZQQCaQACcQQCZQQCZQQCiRQCZQACbPwCZQQCZQQCaQACbQgCZQQCZQQCaQACaQQCRSACZQACZQQCZQACZQQCZQQCaQQCaQACZQQCYPwCdPACZQQCaQwCZQACZPwCZQQCZQACZPwCaQQCaQACZQACaQACZQQCZQQCaQQCZQgCYQQCaQQCZQQCaQQCZQACZQQCZQQCZQQCZQACdQwCbQgCaQQCaQACZQACYQwCaQACaQQCTQwCaQQCaQACZQQCZQgCaQACYQACaQQCWPACaQACXPgCZQACaQQCUPwCZQACZQACaQACaPwCXQQCZQACZQACaQACaQACaPwCZQgCZQQCZQACZPgCZQACZQQCaQQCZQACZQQCZQgCaQACZQQCaQQCYPwCZQACbQACbQgCaQQCaQQCaQACaQACZQACcPgCbQgCZQQCZQgCZQQCaQACaQACZQQCZPQCaQgCaQbcc/s0AAADmdFJOUwBQMPBAEAHA4CD6/QMGyGDJBOkHqHAC+RTEf9nl+M0M58WH0Jv79NuCTvWM7epUfFvuZPyy4g9S5pVYu/MevPcpaPGXwpIFKzuFHc+lJzUJ3VmEthpfKhJyZscuDUsoQtMzJAobsf7VtTghrJZKdXMsP6eA4R+ffQuKXJSr7E24mdyRDq5ag5x5w0dpNBV4Jm88RtREZWN+k7/eoEE+62LaqaTMXVMiF7eOnjm+kBO0T41Ja0OBEXol0VYYe2e5HC/YuovkTGzvjy2aI/Z24zKqzt9IvVdFidfBhqExNohVOsqisBk9hOHU5gAABhVJREFUaN69mvdDFEcUxw8OzqMdHL1IRzoCUkSqgkgRARUERGmigNIRsMYSk9ijsWvsvaT33nvvvSf7d4R27HdmZ9bjdr35iX3vO28+7OzMvnl7Go1abfCPgbLctgRBEJy0lad+6T7rMoXOG+x6Ottf0rtrtSEB8/v9bUqlEj00T24gT5RJ3bo/C9YLdIv0tDOPcu7wZSe6c0Bhn45UoXcaN9Y0lEm8jy4U2M3vzbtSLki6zOkc0HO/uqA6f4HbfGbJY+oy1/M7C1trF6gJOgdcbrXf7K17HcWypIv2oNRJ72YIcCRQj9iqB3oIPD3jptl5osmxl8955VPQbYlJH7W5HI7bChEd69QCHQwUHRdNRi9Qp3KnvQRUu1pER/AAxBTCdOqA4sSfNRldEmBCqzgxC+C+7SNdze9C1DhVQJ3jweExae4H6wPskLAEnRbTToc0CHBIDdB6sGtF8wkwL2FGnAmKRKm72Ud0z+hQAfRJNig+pJ2sgK1aURDqzBA8BxHajMpBXdmOV8F6khVwNQiaWYLgZFDMUw46Dx2tk+adYH2QES8G/KHsIXGVXtApBk1Ch7gm5oN1E2NnwnduLXvI7zHybcWgR9HxhMlaMwOsa6XhrmKvTzgJFSYqJYpBW4k33kcT1t1g28MI9y34p/PG3AGihco3fD2RLY2/Rdbmg61PGu0a9lnHGxMfH6cNikE7iVt6cNSUHoRvQEa0Yeyym5sDo6pYMWg5AZrSqNEccAPDHB0jmgG72PDGtLWBVqo8e1pOkOYX9cKzFbiPFcx3DfZYZOZpRTGoHZnshsSKf+c2MIPNJjq4WAtUs46Tnzc9zQm2hPjHNFYDrUpmYaYd9+YFa0edm/VAiUTIdDB7TWZGiWNSqhVBNUMUpnuMt8yI3vjaEiKsCRocRZEelxuxipCGWRO03ECBOjbKjLifkCZaAhpux2vhMqAPb5E+ox808Eck9zMvS0DNbET/9MIUlqbSlzviSkJ4nnqKHDhNKWi1O6+a48EDJff7TNLpyh1UEaiveKIwTKdUl3Qc0O+sD3o4Qzx8O5cHUjJ/DqiNIFPyMQ/Uz57X/FigMT7EJrOJjj1xoC+EimXbyPUjcovJPNCpbU9d4sa9bWya46jYgcVjup+og1yf3H2vsZ1sXSqBtmRPGvJyxqsm2yjSc2PHpUqwFI7WbQnNO9wxHdQB1YWKhp0TKvsLFOmP9iP4UPMQkkZUKwjJ9nsNipnIMpOsIZ8izV2gKcLrV0ZV2eYlJSqBQmIfJOreo4vxEcTyaBoTBZmX5qkDmgPXP4DwIL1auz0lRZOH0P/5PQadxTme6fop0DU+kmfkGcLvcm9BN8N1ESpXBfHfFBPTbCuYdbhTB3QpXBNfWTSl7lzQ6om7noHG+8wCjbUU1MBP+4odOZxpplm+hdZo3pjLUBVlKWi4zIH3GAf0GDPRe5s3ZiOqbqhxR1+k1ZuZnAsnD1JGzLRiefkgUXr92VLQLLheSauNpxicKftFQSI6jnLGPIOiLktBcS/cKJE//rUUtAT89lDBFwo4h1VccrEVloJ241FLqq+PpDmjiBnGW5rMnnsiGzxj8Sm0Aw31dztvjFY4iW2o4jT1KUG+PCr8ajGoEXfLLxk9BmjS2C+IL+dYc17B6L+YLvZampR8iJZnGd8TdtGkITm8ShmjWtKCT3HkoALQUviCLGS8Ie0SLVlOR9Lx22QqeOrozgcCsKOrokoJARLlQN/QaMYOlYWvhlV34AGupmoabwmSbcFiUGMo2uIzidPx3Fzmnn+LSF8wX4iAgoXxfSK1LnNWWHvybSJToyTTmtB1DM3gvEWJSpPzU/gcbi82jv+PL6QRXR5zVlwkez6L+gGJIcLf67ONq8/J1ASSiLB7iapF5FdL25dTVeGEl9Wo5nl7ZctWKhwvuUlM/5GlprA8uQApH9eoVHb0/T2eO8rpE9c1/9KFHiGZSpSvl3Aj5J/MUfEHWh4z/05g3EtD9G9jq6u8Uk+1OxX0L59iyhgR3MuuemjUbtdmDg9lBenjtVqtPsrv4s3ztyumFkDX63rzRrj7WMatDfnrn7grRXSJ7X9POPdTj7/BNQAAAABJRU5ErkJggg==" alt="H&amp;G"><p>株式会社ホスピタリティ＆グローイング・ジャパン<br>〒160-0023 東京都新宿区西新宿1-24-1 エステック情報ビル18F</p></div>
 <p>階層別・アセスメント・メンタルヘルスなど対面・オンライン研修、<br>人事評価制度構築、社内教育制度設計、中期経営計画の策定支援など</p></div></footer>
-<div class="fix" id="fix"><a class="mmf" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmf-t"><span class="mmf-ttl">メルマガ読者限定プラン</span><span class="mmf-lim">期間限定【2027年1月7日まで】</span></span><span class="btn">お申し込み<i></i></span></a></div>
+<div class="fix" id="fix"><a class="mmf mmf-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmf-t"><span class="mmf-ttl">メルマガ読者限定プラン</span><span class="mmf-pr">特別価格<b>45,000</b>円/名</span><span class="mmf-lim">2027年1月7日まで</span></span><span class="btn">お申し込み<i></i></span></a></div>
 <script>
 
 
