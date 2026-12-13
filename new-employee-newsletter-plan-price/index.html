@@ -578,34 +578,48 @@ body{font-size:19px}.sub{font-size:19px}
 .mmf:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 }
 :root{--wl:rgba(255,255,255,.4)}
-/* FVの帯（金額入り）：上の段（濃いマゼンタ）に案内と期限、下の段（マゼンタ）に金額と申込ボタン */
-.mmb-p{display:block;padding:0;overflow:hidden;border-radius:8px;text-align:left}
-.mmb-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--md);padding:min(12px,1.4vh) 24px}
+/* FVの帯（金額入り）：上の段（濃いマゼンタの塗り）に案内と期限、下の段（白の抜き）に金額と申込ボタン */
+.mmb-p{display:block;padding:0;overflow:hidden;border:2px solid var(--md);border-radius:8px;background:#fff;color:var(--ink);text-align:left}
+.mmb-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--md);color:#fff;padding:min(12px,1.4vh) 24px}
 .mmb-p .mmb-ttl{font-size:20px;line-height:28px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
 .mmb-dl{display:flex;align-items:center;gap:6px;padding-left:16px;border-left:1px solid var(--wl);font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
 .mmb-dl svg{width:16px;height:16px;flex:none}
-.mmb-bd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:min(16px,2vh) 24px min(20px,2.4vh)}
+.mmb-bd{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:min(16px,2vh) 22px min(20px,2.4vh)}
 /* 金額：通常価格のまとまり › 特別価格のまとまり。左右の数字のベースラインをそろえる */
 .mmb-pr{display:flex;align-items:last baseline}
 .mmb-was{display:flex;flex-direction:column;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.mmb-was s{color:var(--g)}
 .mmb-was s{font-family:Inter;font-size:16px;line-height:24px;font-weight:700;text-decoration-thickness:2px}
 .mmb-was small{font-family:"Noto Sans JP";font-size:12px}
-.mmb-arw{align-self:flex-end;flex:none;width:8px;height:8px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg);margin:0 14px 16px 10px}
-/* 特別価格：黄色の塗りのラベルの下に価格。価格と円は黄色、（税別）は白 */
+.mmb-arw{align-self:flex-end;flex:none;width:8px;height:8px;border-top:2px solid var(--g);border-right:2px solid var(--g);transform:rotate(45deg);margin:0 14px 16px 10px}
+/* 特別価格：薄いピンクの塗りのラベルの下に価格。価格と円はマゼンタ、（税別）はグレー */
 .mmb-sp{display:flex;flex-direction:column;align-items:flex-start}
-.mmb-tag{display:inline-flex;align-items:baseline;background:var(--y);color:var(--md);font-size:14px;line-height:20px;font-weight:900;letter-spacing:.04em;padding:0 8px;border-radius:999px;white-space:nowrap}
+.mmb-tag{display:inline-flex;align-items:baseline;background:var(--pk);color:var(--m);font-size:14px;line-height:20px;font-weight:900;letter-spacing:.04em;padding:0 8px;border-radius:999px;white-space:nowrap}
 .mmb-tag small{font-size:12px;font-weight:700;letter-spacing:0}
-.mmb-now{display:flex;align-items:baseline;margin-top:4px;font-family:Inter;font-size:clamp(32px,4.4vh,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:var(--y);white-space:nowrap}
+.mmb-now{display:flex;align-items:baseline;margin-top:4px;font-family:Inter;font-size:clamp(32px,4.4vh,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:var(--m);white-space:nowrap}
 .mmb-now small{font-family:"Noto Sans JP";font-size:20px;font-weight:900;letter-spacing:0;margin-left:2px}
-.mmb-tax{font-family:"Noto Sans JP";font-size:12px;font-weight:700;letter-spacing:0;color:#fff}
-/* 帯の中のボタンは16px（FVのボタンの18pxのままだと金額と横に並ばない） */
-.mmb-p .btn{flex:none;margin-top:0;gap:10px;padding-left:20px;padding-right:20px;font-size:16px}
+.mmb-tax{font-family:"Noto Sans JP";font-size:12px;font-weight:700;letter-spacing:0;color:var(--g)}
+/* 帯の中のボタンはサイトの標準と同じマゼンタの単色。16px（FVのボタンの18pxのままだと金額と横に並ばない） */
+.mmb-p .btn{flex:none;margin-top:0;gap:10px;padding-left:20px;padding-right:20px;font-size:16px;background:var(--m);color:#fff}
+.mmb-p .btn:before{background:var(--md)}
+.mmb-p .btn i{background:#fff}
+.mmb-p .btn i:after{border-color:var(--m)}
 @media(min-width:901px){
 /* 帯を左右の余白（24px）ぶん左に出し、帯の中の文字をFVの文字の列の左端にそろえる */
 .mmb-p{width:calc(100% + 24px);margin-left:-24px}
 }
-/* PC（1280px以上）は金額とボタンを横に並べても幅に余りがあるので、45,000円を画面の高さに合わせて最大40pxに */
-@media(min-width:1280px){.mmb-now{font-size:clamp(32px,5vh,40px)}}
+/* PC（1280px以上）：FVの右の文字の列を 580px → 640px に広げ、帯の中の金額を大きくする。
+   通常価格 ラベル14px・110,000円 24px、45,000円は画面の高さに合わせて32〜40px */
+@media(min-width:1280px){
+.hc{width:min(640px,46vw)}
+.mmb-was{font-size:14px;line-height:20px}
+.mmb-was s{font-size:24px;line-height:32px}
+.mmb-was small{font-size:16px}
+.mmb-arw{width:10px;height:10px;margin:0 16px 18px 12px}
+.mmb-now{font-size:clamp(32px,5vh,40px)}
+}
+/* 1280〜1365pxは列が狭いので、画面が縦に長くても45,000円は32pxまで（ボタンと横に並べるため） */
+@media(min-width:1280px) and (max-width:1365px){.mmb-now{font-size:32px}}
 /* 狭いPC・タブレット横（901〜1279px）：上の段は案内と期限を2行に、下の段は金額の下にボタン。FVの見出しがヘッダーに近づかないよう上下の余白を詰める */
 @media(min-width:901px) and (max-width:1279px){
 .mmb-hd{flex-direction:column;align-items:flex-start;gap:0;padding-top:min(8px,1.2vh);padding-bottom:min(8px,1.2vh)}
