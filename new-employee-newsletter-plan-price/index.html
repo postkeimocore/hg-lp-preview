@@ -583,19 +583,18 @@ body{font-size:19px}.sub{font-size:19px}
 .mmb-dl{display:flex;align-items:center;gap:6px;padding-left:16px;border-left:1px solid var(--wl);font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
 .mmb-dl svg{width:16px;height:16px;flex:none}
 .mmb-bd{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:min(16px,2vh) 22px min(20px,2.4vh)}
-/* 金額：通常価格のまとまり › 45,000円（税別）。左右の数字のベースラインをそろえる */
+/* 金額：通常価格のまとまり › 45,000円。左右の数字のベースラインをそろえる */
 .mmb-pr{display:flex;align-items:last baseline}
 .mmb-was{display:flex;flex-direction:column;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
 .mmb-was s{color:var(--g)}
 .mmb-was s{font-family:Inter;font-size:16px;line-height:24px;font-weight:700;text-decoration-thickness:2px}
 .mmb-was small{font-family:"Noto Sans JP";font-size:12px}
 .mmb-arw{align-self:flex-end;flex:none;width:8px;height:8px;border-top:2px solid var(--g);border-right:2px solid var(--g);transform:rotate(45deg);margin:0 14px 16px 10px}
-/* 価格：価格と円はマゼンタの文字に黄色のマーカー（FVのキャッチ .copy em と同じ下64%から）、（税別）はグレー */
+/* 価格：価格と円はマゼンタの文字に黄色のマーカー（FVのキャッチ .copy em と同じ下64%から） */
 .mmb-sp{display:flex;flex-direction:column;align-items:flex-start}
 .mmb-now{display:flex;align-items:baseline;font-family:Inter;font-size:clamp(32px,4.4vh,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:var(--m);white-space:nowrap}
 .mmb-now em{font-style:normal;padding:0 2px;background:linear-gradient(transparent 64%,var(--y) 64%)}
 .mmb-now small{font-family:"Noto Sans JP";font-size:20px;font-weight:900;letter-spacing:0;margin-left:2px}
-.mmb-tax{font-family:"Noto Sans JP";font-size:12px;font-weight:700;letter-spacing:0;color:var(--g)}
 /* 帯の中のボタンはサイトの標準と同じマゼンタの単色。16px（FVのボタンの18pxのままだと金額と横に並ばない） */
 .mmb-p .btn{flex:none;margin-top:0;gap:10px;padding-left:20px;padding-right:20px;font-size:16px;background:var(--m);color:#fff}
 .mmb-p .btn:before{background:var(--md)}
@@ -615,8 +614,6 @@ body{font-size:19px}.sub{font-size:19px}
 .mmb-arw{width:10px;height:10px;margin:0 16px 18px 12px}
 .mmb-now{font-size:clamp(32px,5vh,40px)}
 }
-/* 1280〜1365pxは列が狭いので、画面が縦に長くても45,000円は32pxまで（ボタンと横に並べるため） */
-@media(min-width:1280px) and (max-width:1365px){.mmb-now{font-size:32px}}
 /* 狭いPC・タブレット横（901〜1279px）：上の段は案内と期限を2行に、下の段は金額の下にボタン。FVの見出しがヘッダーに近づかないよう上下の余白を詰める */
 @media(min-width:901px) and (max-width:1279px){
 .mmb-hd{flex-direction:column;align-items:flex-start;gap:0;padding-top:min(8px,1.2vh);padding-bottom:min(8px,1.2vh)}
@@ -642,10 +639,8 @@ body{font-size:19px}.sub{font-size:19px}
 .mmf-pr b{font-family:Inter;font-size:16px;line-height:1;font-weight:800;margin-right:2px}
 .mmf-p .mmf-lim{font-size:10px;line-height:12px}
 }
-/* 375px未満（360pxなど）は45,000円を32pxにして、（税別）まで1行に収める */
-@media(max-width:374px){.mmb-now{font-size:32px}}
-/* 360px未満（320pxなど）は帯の左右の余白を詰め、（税別）を価格の下に回す */
-@media(max-width:359px){.mmb-hd,.mmb-bd{padding-left:12px;padding-right:12px}.mmb-now{flex-wrap:wrap;font-size:28px}.mmb-p .btn{padding-left:16px;padding-right:16px}}
+/* 360px未満（320pxなど）は帯の左右の余白を詰め、45,000円を32px・›の左右を8pxにして金額の行に収める */
+@media(max-width:359px){.mmb-hd,.mmb-bd{padding-left:12px;padding-right:12px}.mmb-now{font-size:32px}.mmb-arw{margin:0 8px 16px 8px}.mmb-p .btn{padding-left:16px;padding-right:16px}}
 </style>
 </head><body><div class="hgc-root hgc-header-root">
 <style>
@@ -846,7 +841,7 @@ html { scroll-padding-top: 60px !important; }
 <h1><span class="ln"><span style="animation-delay:.5s">新入社員研修</span></span><span class="ln yr"><span style="animation-delay:.7s">2027</span></span></h1>
 <p class="copy fade" style="animation-delay:1.2s">「研修は受けた。でも現場ではできない」<br><em>をそのままにしない。</em></p>
 <p class="lead fade" style="animation-delay:1.4s">新入社員が現場で育つ過程を、1年間支援するプログラムです。</p>
-<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-hd"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>期間限定【2027年1月7日まで】</span></span><span class="mmb-bd"><span class="mmb-pr"><span class="mmb-was"><span>通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-arw"></span><span class="mmb-sp"><span class="mmb-now"><em>45,000<small>円</small></em><span class="mmb-tax">（税別）</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
+<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-hd"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>期間限定【2027年1月7日まで】</span></span><span class="mmb-bd"><span class="mmb-pr"><span class="mmb-was"><span>通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-arw"></span><span class="mmb-sp"><span class="mmb-now"><em>45,000<small>円</small></em></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
 </div>
 <div class="badge fade" style="animation-delay:2s"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Inter" font-weight="800" font-size="13" letter-spacing="5" fill="#c4177c"><textPath href="#c">ONE YEAR PROGRAM ・ APR 2027 — FEB 2028 ・ </textPath></text></svg><div>4月で終わらない<b>1年間伴走</b></div></div>
 <div class="scroll en">SCROLL</div>
