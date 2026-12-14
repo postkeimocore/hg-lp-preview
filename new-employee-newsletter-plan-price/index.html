@@ -592,11 +592,12 @@ body{font-size:19px}.sub{font-size:19px}
 .mmb-was s{font-family:Inter;font-size:16px;line-height:24px;font-weight:700;text-decoration-thickness:2px}
 .mmb-was small{font-family:"Noto Sans JP";font-size:12px}
 .mmb-arw{align-self:flex-end;flex:none;width:8px;height:8px;border-top:2px solid var(--g);border-right:2px solid var(--g);transform:rotate(45deg);margin:0 14px 16px 10px}
-/* 特別価格：薄いピンクの塗りのラベルの下に価格。価格と円はマゼンタ、（税別）はグレー */
+/* 特別価格：黄色の塗りのラベルの下に価格。価格と円はマゼンタの文字に黄色のマーカー（FVのキャッチ .copy em と同じ下64%から）、（税別）はグレー */
 .mmb-sp{display:flex;flex-direction:column;align-items:flex-start}
-.mmb-tag{display:inline-flex;align-items:baseline;background:var(--pk);color:var(--m);font-size:14px;line-height:20px;font-weight:900;letter-spacing:.04em;padding:0 8px;border-radius:999px;white-space:nowrap}
+.mmb-tag{display:inline-flex;align-items:baseline;background:var(--y);color:var(--md);font-size:14px;line-height:20px;font-weight:900;letter-spacing:.04em;padding:0 8px;border-radius:999px;white-space:nowrap}
 .mmb-tag small{font-size:12px;font-weight:700;letter-spacing:0}
 .mmb-now{display:flex;align-items:baseline;margin-top:4px;font-family:Inter;font-size:clamp(32px,4.4vh,36px);line-height:1.1;font-weight:800;letter-spacing:-.01em;color:var(--m);white-space:nowrap}
+.mmb-now em{font-style:normal;padding:0 2px;background:linear-gradient(transparent 64%,var(--y) 64%)}
 .mmb-now small{font-family:"Noto Sans JP";font-size:20px;font-weight:900;letter-spacing:0;margin-left:2px}
 .mmb-tax{font-family:"Noto Sans JP";font-size:12px;font-weight:700;letter-spacing:0;color:var(--g)}
 /* 帯の中のボタンはサイトの標準と同じマゼンタの単色。16px（FVのボタンの18pxのままだと金額と横に並ばない） */
@@ -849,7 +850,7 @@ html { scroll-padding-top: 60px !important; }
 <h1><span class="ln"><span style="animation-delay:.5s">新入社員研修</span></span><span class="ln yr"><span style="animation-delay:.7s">2027</span></span></h1>
 <p class="copy fade" style="animation-delay:1.2s">「研修は受けた。でも現場ではできない」<br><em>をそのままにしない。</em></p>
 <p class="lead fade" style="animation-delay:1.4s">新入社員が現場で育つ過程を、1年間支援するプログラムです。</p>
-<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-hd"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>申込期限：2027年1月7日まで</span></span><span class="mmb-bd"><span class="mmb-pr"><span class="mmb-was"><span>通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-arw"></span><span class="mmb-sp"><span class="mmb-tag">特別価格<small>（1名あたり）</small></span><span class="mmb-now">45,000<small>円</small><span class="mmb-tax">（税別）</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
+<div class="fade" style="animation-delay:1.6s"><a class="mmb mmb-p" href="https://hg-japan.com/form/new-employee-inquiry-newcustomer"><span class="mmb-hd"><span class="mmb-ttl">メルマガ読者限定プランのご案内</span><span class="mmb-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>申込期限：2027年1月7日まで</span></span><span class="mmb-bd"><span class="mmb-pr"><span class="mmb-was"><span>通常価格</span><s>110,000<small>円</small></s></span><span class="mmb-arw"></span><span class="mmb-sp"><span class="mmb-tag">特別価格<small>（1名あたり）</small></span><span class="mmb-now"><em>45,000<small>円</small></em><span class="mmb-tax">（税別）</span></span></span></span><span class="btn">お申し込みはこちら<i></i></span></span></a></div>
 </div>
 <div class="badge fade" style="animation-delay:2s"><svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text font-family="Inter" font-weight="800" font-size="13" letter-spacing="5" fill="#c4177c"><textPath href="#c">ONE YEAR PROGRAM ・ APR 2027 — FEB 2028 ・ </textPath></text></svg><div>4月で終わらない<b>1年間伴走</b></div></div>
 <div class="scroll en">SCROLL</div>
